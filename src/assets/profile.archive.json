@@ -5,43 +5,44 @@
     "email": "raiesbo@gmail.com",
     "website": "raiesbo.dev",
     "archive": "archive.raiesbo.com",
-    "main_description": "I am --Raimon Espasa--, design-driven --web developer-- and architect, passionate about building exceptional --websites-- and --applications--.",
-    "availability": "Open to conversations about backend, cloud and product engineering roles.",
+    "main_description": "I'm --Raimon Espasa--, a --full-stack engineer-- building products end to end, from the interface to the --cloud-- it runs on. Trained as an architect: structure first, then detail.",
+    "availability": "Open to senior full-stack and cloud engineering roles.",
     "links": {
         "github": "https://github.com/raiesbo",
         "linkedin": "https://www.linkedin.com/in/raiesbo/"
     },
     "about": {
         "background": [
-            "I am a Berlin-based --web developer-- graduated in architecture in 2016 from the --Polytechnic University of Valencia--. In mid-2019 I discovered and took my first steps in the field of web development and software engineering.",
-            "Passionate about the details, as a --front-end developer-- I enjoy writing well-written and efficient code that translates into attractive and functional interfaces with modern frameworks. My 5-year experience as an architect not only has taught me the design and project development principles but also team work, the collective ownership of projects and empathy to share my experience and knowledge with my team and continue progressing.",
-            "I love reading, especially the fantasy and sci-fi genres, so --when I am not in front of the computer--, I am probably enjoying a good book, learning new things, going for a run or simply hanging out with friends."
+            "I'm a --full-stack engineer-- at --ServiceHero-- in Berlin, working across the whole product: --React and Next.js-- interfaces, --TypeScript and Go-- services, and the --cloud infrastructure-- underneath, mostly on Google Cloud.",
+            "Lately much of my work sits on the platform side: --reducing cloud costs-- and reshaping our infrastructure architecture so it is simpler to run and cheaper to scale. I ship with Docker and CI/CD pipelines, define infrastructure as code with Terraform, and keep an eye on production through monitoring and alerting.",
+            "Before software, I trained and worked as an --architect-- for five years after studying at the --Polytechnic University of Valencia--. Architecture still shapes how I work: design the structure before the details, make trade-offs visible, and treat a project as something the whole team owns.",
+            "I moved into software engineering in 2019 and have been building production systems for more than five years since. Wanting to understand what happens beneath the code, not just how to write it, I'm also studying for a --bachelor's in computer science-- alongside work."
         ],
         "skills": {
-            "languages": [
+            "Languages": [
                 "TypeScript",
-                "JavaScript (ES6+)",
-                "Python",
-                "HTML",
-                "CSS"
+                "JavaScript",
+                "Go",
+                "SQL",
+                "HTML & CSS"
             ],
             "Frameworks": [
-                "ReactJS",
-                "NodeJS",
-                "D3JS"
+                "React",
+                "Next.js",
+                "Node.js"
             ],
-            "Tools": [
-                "Git / GitHub",
+            "Cloud": [
                 "Google Cloud",
-                "Firebase",
-                "MongoDB",
-                "Postman"
+                "Serverless (Cloud Run, Functions)",
+                "Managed SQL & NoSQL",
+                "Cost optimization"
             ],
-            "Design": [
-                "InDesign",
-                "Photoshop",
-                "Illustrator",
-                "Figma"
+            "Delivery": [
+                "Docker",
+                "Terraform",
+                "CI/CD pipelines",
+                "Monitoring & observability",
+                "Git / GitHub"
             ]
         }
     }

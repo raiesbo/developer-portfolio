@@ -2,7 +2,7 @@
 
 My personal portfolio, where I share my background, skills and featured projects as a design-driven web developer and architect.
 
-**Live site:** [raiesbo.com](https://raiesbo.com/)
+**Live site:** [raiesbo.dev](https://raiesbo.dev/)
 
 ## Tech stack
 
