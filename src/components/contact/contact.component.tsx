@@ -40,7 +40,7 @@ export default function Contact({ profile }: Props) {
         <section className="contact-main" id="contact">
             <div className="contact-container">
                 <div className="section">
-                    <SectionTitle sheet="A-05">Contact</SectionTitle>
+                    <SectionTitle sheet="A-06">Contact</SectionTitle>
                     <div className="section-content">
                         <p className="availability">
                             <span className="status-dot" aria-hidden="true"></span>

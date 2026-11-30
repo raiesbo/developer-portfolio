@@ -62,6 +62,7 @@ export default function Navbar() {
         Home: "#home",
         About: "#about",
         Skills: "#skills",
+        Certs: "#certifications",
         Projects: "#projects",
         Contact: "#contact",
         Archive: "https://archive.raiesbo.com/"

@@ -11,6 +11,27 @@
         "github": "https://github.com/raiesbo",
         "linkedin": "https://www.linkedin.com/in/raiesbo/"
     },
+    "certifications": [
+        {
+            "name": "Cloud Digital Leader",
+            "issuer": "Google Cloud",
+            "issued": "2026-08-23",
+            "expires": "2029-08-23",
+            "url": "https://www.credly.com/badges/d732d753-9a2e-4413-93e8-9b5b8e5b27cc/public_url"
+        },
+        {
+            "name": "Fundamentos de AWS: Cloud, Serverless y Operación",
+            "issuer": "Commit Academy",
+            "issued": "2026-09-20",
+            "url": "https://www.commitacademy.io/app/verify-certificate/cert_Crb_5hWSaS"
+        },
+        {
+            "name": "Claude Code in Action",
+            "issuer": "Anthropic Academy",
+            "issued": "2026-08-10",
+            "url": "https://verify.skilljar.com/c/5ge3gnpbt8yv"
+        }
+    ],
     "about": {
         "background": [
             "I'm a --full-stack engineer-- at --ServiceHero-- in Berlin, working across the whole product: --React and Next.js-- interfaces, --TypeScript and Go-- services, and the --cloud infrastructure-- underneath, mostly on Google Cloud.",

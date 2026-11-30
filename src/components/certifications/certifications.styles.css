@@ -1,0 +1,167 @@
+.certs-main {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 10%;
+
+    .certs-container {
+        margin: 5% 20px auto 20px;
+        width: 100%;
+        max-width: 900px;
+
+        .section {
+            display: flex;
+            flex-direction: row;
+
+            .section-title {
+                text-align: end;
+                width: 16rem;
+                margin: 0 60px 0 0;
+                color: var(--text-color-special);
+                letter-spacing: 2px;
+                text-transform: uppercase;
+            }
+
+            .section-content {
+                width: 100%;
+            }
+        }
+
+        /* A register of rows, like the sheet list on a drawing set's cover. */
+        .cert-list {
+            list-style: none;
+            border: 1px solid var(--border-color);
+            background-color: var(--bg-color-alt);
+        }
+
+        .cert-item + .cert-item {
+            border-top: 1px solid var(--border-color);
+        }
+
+        .cert-link {
+            display: grid;
+            grid-template-columns: 1fr auto;
+            grid-template-areas:
+                "name verify"
+                "meta verify";
+            column-gap: 20px;
+            row-gap: 4px;
+            align-items: center;
+            padding: 16px 20px;
+            color: var(--text-color-main);
+            text-decoration: none;
+            transition: background-color 0.2s ease;
+
+            &:hover {
+                background-color: var(--bg-color-alt2);
+            }
+
+            &:focus-visible {
+                outline: 2px solid var(--text-color-special);
+                outline-offset: 3px;
+            }
+        }
+
+        .cert-name {
+            grid-area: name;
+            color: var(--text-color-alt);
+            font-weight: 500;
+            line-height: 1.35;
+        }
+
+        .cert-status {
+            display: inline-block;
+            margin-left: 10px;
+            padding: 1px 6px;
+            border: 1px solid currentColor;
+            font-family: var(--text-font-mono);
+            font-size: 0.65rem;
+            font-weight: 400;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            vertical-align: 2px;
+            color: var(--text-color-main);
+        }
+
+        /* Expired certificates stay listed and verifiable, but step back visually. */
+        .cert-item.expired {
+            .cert-name {
+                color: var(--text-color-main);
+            }
+
+            .cert-name,
+            .cert-meta {
+                opacity: 0.7;
+            }
+        }
+
+        .cert-meta {
+            grid-area: meta;
+            font-size: 0.85rem;
+            font-weight: 300;
+        }
+
+        .cert-verify {
+            grid-area: verify;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-family: var(--text-font-mono);
+            font-size: 0.75rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            color: var(--text-color-special);
+
+            .icon {
+                width: 0.7rem;
+                height: 0.7rem;
+            }
+        }
+    }
+}
+
+.visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .certs-main .certs-container .cert-link {
+        transition: none;
+    }
+}
+
+@media only screen and (max-width: 850px) {
+    .certs-main {
+        .certs-container {
+            .section {
+                flex-direction: column;
+
+                .section-title {
+                    text-align: start;
+                    margin: 0 0 30px 0;
+                }
+            }
+
+            .cert-link {
+                grid-template-columns: 1fr;
+                grid-template-areas:
+                    "name"
+                    "meta"
+                    "verify";
+            }
+
+            .cert-verify {
+                padding-top: 6px;
+            }
+        }
+    }
+}
