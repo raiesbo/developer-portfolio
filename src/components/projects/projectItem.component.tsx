@@ -28,7 +28,9 @@ export default function ProjectItem({ project }: Props) {
             </p>
             <div className="project-icons">
                 <Icon icon={faCaretRight} size="xs" /><a href={project.links.github} target="_blank" rel="noreferrer">GITHUB</a>
-                <Icon icon={faCaretRight} size="xs" /><a href={project.links.website} target="_blank" rel="noreferrer">LINK</a>
+                {project.links.website && (
+                    <><Icon icon={faCaretRight} size="xs" /><a href={project.links.website} target="_blank" rel="noreferrer">LINK</a></>
+                )}
             </div>
         </div>
     )

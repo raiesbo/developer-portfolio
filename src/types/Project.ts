@@ -3,7 +3,7 @@ type Project = {
     description: string,
     tags: Array<string>,
     links: {
-        website: string,
+        website?: string,
         github: string
     },
     date: string,

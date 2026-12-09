@@ -1,5 +1,42 @@
 [
     {
+        "title": "Lift Log",
+        "description": "Offline-first progressive web app to log every set, plan routines and follow progress through personal records, an estimated one-rep max and a training calendar. All data lives on the device in IndexedDB; an optional, invite-only Go service on Cloud Run keeps a lifter's devices in sync, record by record.",
+        "tags": [
+            "React",
+            "TypeScript",
+            "PWA",
+            "IndexedDB",
+            "Go",
+            "Firestore",
+            "Cloud Run"
+        ],
+        "links": {
+            "website": "https://lift.raiesbo.dev/",
+            "github": "https://github.com/raiesbo/lift-log"
+        },
+        "date": "2026",
+        "thumbnail": "liftlog_demo_800x463.webp"
+    },
+    {
+        "title": "JAMS",
+        "description": "Job application management system: paste a job offer from anywhere, an LLM-backed Python service extracts its details, and a Go API stores it in PostgreSQL, de-duplicated against what is already tracked. Each offer's stage is derived from its timestamped history, with reminders, a to-do overview and an iCal feed for interviews and deadlines.",
+        "tags": [
+            "React",
+            "TypeScript",
+            "Go",
+            "Python",
+            "PostgreSQL",
+            "LLM",
+            "Docker"
+        ],
+        "links": {
+            "github": "https://github.com/raiesbo/jams"
+        },
+        "date": "2026",
+        "thumbnail": "jams_800x463.webp"
+    },
+    {
         "title": "octocat Profiler",
         "description": "Full stack project that seeks to present the public github user information in a nicer looking way and provide some extra interesting filtered information and stats. This new version also includes new graphs in D3.js.",
         "tags": [
