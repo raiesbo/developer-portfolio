@@ -49,6 +49,8 @@
                     }
 
                     .list-header {
+                        /* No top margin, so each list starts level with the section title. */
+                        margin-top: 0;
                         text-transform: uppercase;
                         font-weight: 700;
                         font-size: 1rem;
@@ -75,9 +77,10 @@
                 .tables {
                     display: grid;
                     grid-template-columns: repeat(2, minmax(120px, 1fr));
-                    justify-content: space-between;
-                    align-items: center;
-                    margin-left: 10px;
+                    column-gap: 20px;
+                    row-gap: 20px;
+                    /* Top-align the lists so the headers in a row line up whatever their length. */
+                    align-items: start;
                 }
             }
         }

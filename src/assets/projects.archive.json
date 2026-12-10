@@ -52,53 +52,5 @@
         },
         "date": "2021",
         "thumbnail": "octoProject_500x300_v2.gif"
-    },
-    {
-        "title": "webdev archive",
-        "description": "Started as a simple projects-listing website and ended up as a full stack web app where, with a full CRUD functionality and login system, anyone can manage and keep track of their own projects.",
-        "tags": [
-            "React",
-            "CSS",
-            "NodeJS",
-            "Express",
-            "MongoDB"
-        ],
-        "links": {
-            "website": "https://archive.raiesbo.com/",
-            "github": "https://github.com/raiesbo/webDevArchive"
-        },
-        "date": "2021",
-        "thumbnail": "webdevarchive_500x300.gif"
-    },
-    {
-        "title": "devPortfolio",
-        "description": "This site: my developer portfolio, rebuilt in 2026 with React, TypeScript and Vite, with light and dark themes, self-hosted fonts and icons, and keyboard-accessible navigation.",
-        "tags": [
-            "React",
-            "TypeScript",
-            "Vite",
-            "CSS"
-        ],
-        "links": {
-            "website": "https://raiesbo.dev/",
-            "github": "https://github.com/raiesbo/developer-portfolio"
-        },
-        "date": "2021",
-        "thumbnail": "devPortfolio_500x300_v2.gif"
-    },
-    {
-        "title": "archPortfolio",
-        "description": "Online space dedicated to store my architecture projects, experience and serve as a portfolio. It has been my first full web project and the one that aroused my interest and passion for web development.",
-        "tags": [
-            "HTML",
-            "CSS",
-            "JS(ES6+)"
-        ],
-        "links": {
-            "website": "https://archportfolio.raiesbo.com/",
-            "github": "https://github.com/raiesbo/archPortfolio"
-        },
-        "date": "2020",
-        "thumbnail": "archProject_500x300_v2.gif"
     }
 ]
