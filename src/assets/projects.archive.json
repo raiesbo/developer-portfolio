@@ -19,26 +19,8 @@
         "thumbnail": "liftlog_demo_800x463.webp"
     },
     {
-        "title": "JAMS",
-        "description": "Job application management system: paste a job offer from anywhere, an LLM-backed Python service extracts its details, and a Go API stores it in PostgreSQL, de-duplicated against what is already tracked. Each offer's stage is derived from its timestamped history, with reminders, a to-do overview and an iCal feed for interviews and deadlines.",
-        "tags": [
-            "React",
-            "TypeScript",
-            "Go",
-            "Python",
-            "PostgreSQL",
-            "LLM",
-            "Docker"
-        ],
-        "links": {
-            "github": "https://github.com/raiesbo/jams"
-        },
-        "date": "2026",
-        "thumbnail": "jams_800x463.webp"
-    },
-    {
         "title": "octocat Profiler",
-        "description": "Full stack project that seeks to present the public github user information in a nicer looking way and provide some extra interesting filtered information and stats. This new version also includes new graphs in D3.js.",
+        "description": "Full-stack app that turns a public GitHub username into a readable profile: a React front end and a Node and Express back end pull the user's data from the GitHub API, filter it into stats and draw them as D3.js charts.",
         "tags": [
             "React",
             "D3.js",
@@ -51,6 +33,6 @@
             "github": "https://github.com/raiesbo/octocatProfile_v2"
         },
         "date": "2021",
-        "thumbnail": "octoProject_500x300_v2.gif"
+        "thumbnail": "octocat_700x407.webp"
     }
 ]
