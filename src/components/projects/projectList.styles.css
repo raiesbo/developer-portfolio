@@ -81,15 +81,18 @@
                         "img title"
                         "img links"
                         "img description"
-                        "img tags";
-                    justify-content: space-between;
+                        "tags tags";
+                    /* Flexible columns: a fixed image width would squeeze the section title and shift the whole section left. */
+                    grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr);
+                    /* The description takes any spare height, so spacing is the same in every tile. */
+                    grid-template-rows: auto auto 1fr auto;
+                    gap: 5px 24px;
                     margin: 0 0 100px 0;
 
                     .projects-thumbnail {
                         grid-area: img;
-                        width: 400px;
+                        width: 100%;
                         height: auto;
-                        margin-right: 30px;
                         box-shadow: 0 0 30px var(--shadow-color);
                         border-radius: 5px;
                     }
@@ -106,16 +109,24 @@
                         grid-area: description;
                         font-size: 0.9rem;
                         font-weight: 300;
-                        align-self: center;
+                        /* As many lines as fit beside the image; longer text ends in an ellipsis. */
+                        display: -webkit-box;
+                        -webkit-box-orient: vertical;
+                        -webkit-line-clamp: 8;
+                        line-clamp: 8;
+                        overflow: hidden;
+                        align-self: start;
                     }
 
                     .project-tags {
                         grid-area: tags;
                         color: var(--text-color-special);
                         font-size: 0.7rem;
-                        align-self: end;
+                        /* Cancels the first tag's padding, so the row starts at the image's edge. */
+                        margin: 8px 0 0 -2.5px;
 
                         .tag {
+                            display: inline-block;
                             border-radius: 5px;
                             padding: 2.5px;
                             margin-right: 5px;
@@ -150,6 +161,14 @@
     }
 }
 
+/* Below 940px the images start to shrink, so fewer lines fit beside them. */
+@media only screen and (max-width: 940px) {
+    .projects-main .projects-container .section .section-content .project-tile .project-description {
+        -webkit-line-clamp: 6;
+        line-clamp: 6;
+    }
+}
+
 @media only screen and (max-width: 850px) {
     .projects-main {
         .projects-container {
@@ -177,11 +196,11 @@
                             "links"
                             "tags";
                         grid-template-columns: 100%;
-                        justify-content: space-between;
+                        grid-template-rows: none;
+                        gap: 0;
                         margin: 0 0 60px 0;
 
                         .projects-thumbnail {
-                            width: 100%;
                             margin-bottom: 15px;
                         }
 
@@ -189,12 +208,19 @@
                             margin-bottom: 15px;
                         }
 
+                        /* Stacked: nothing beside the text, so it is shown in full. */
                         .project-description {
+                            display: block;
+                            overflow: visible;
                             margin-bottom: 15px;
                         }
 
                         .project-icons {
                             margin-bottom: 15px;
+                        }
+
+                        .project-tags {
+                            margin-top: 0;
                         }
                     }
                 }

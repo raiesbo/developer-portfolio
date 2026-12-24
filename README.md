@@ -12,7 +12,7 @@ My personal portfolio, where I share my background, skills and featured projects
 
 ## Getting started
 
-Requires [Node.js](https://nodejs.org/) 22.13 or newer. `.node-version` pins the version Cloudflare Pages builds with.
+Requires [Node.js](https://nodejs.org/) 22.13 or newer. `.node-version` pins the version Cloudflare Workers Builds uses.
 
 ```bash
 git clone https://github.com/raiesbo/developer-portfolio.git
@@ -40,3 +40,9 @@ I keep all the text in two JSON files, so I can update the site without touching
 - `src/assets/projects.archive.json`: featured projects (put their thumbnails in `public/img/`)
 
 In the profile text, wrap words in double dashes to highlight them, for example `I am a --web developer--`.
+
+## How this site runs
+
+`how-this-site-runs/index.html` is a second page, written as plain HTML, describing the stack, hosting and decisions (ADRs) behind the site. Vite builds it as its own entry (see `vite.config.ts`). Update its "By the numbers" figures from the `npm run build` output when dependencies change, and add an ADR when a decision changes.
+
+The footer shows the commit the site was built from: `WORKERS_CI_COMMIT_SHA` on Cloudflare Workers Builds, `git rev-parse HEAD` locally.

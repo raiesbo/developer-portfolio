@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <link rel="icon" href="/favicon.ico" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>How this site runs · Raimon Espasa</title>
+  <meta name="description"
+    content="How raiesbo.dev is built and served: a static React site on Cloudflare Workers with no server of its own and no cookies, and the decisions behind it." />
+  <link rel="canonical" href="https://raiesbo.dev/how-this-site-runs/" />
+  <meta name="theme-color" content="#10161e" media="(prefers-color-scheme: dark)" />
+  <meta name="theme-color" content="#f4f1e8" media="(prefers-color-scheme: light)" />
+
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Raimon Espasa" />
+  <meta property="og:title" content="How this site runs" />
+  <meta property="og:description"
+    content="A static React site on Cloudflare Workers with no server of its own and no cookies, and the decisions behind it." />
+  <meta property="og:url" content="https://raiesbo.dev/how-this-site-runs/" />
+  <meta property="og:image" content="https://raiesbo.dev/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <script>
+    // Apply the saved theme before the first paint (same as index.html).
+    try {
+      if (localStorage.getItem("darkMode") === "false") document.documentElement.classList.add("light-mode");
+    } catch (e) { }
+  </script>
+</head>
+
+<body>
+  <div id="navbar"></div>
+
+  <main class="sheet-page">
+    <header class="sheet-intro">
+      <span class="sheet-label">G-01 · General notes</span>
+      <h1>How this site runs</h1>
+      <p class="lead">
+        raiesbo.dev is a <span class="text-highlight">static site</span>: a React app built once into plain files
+        and served from Cloudflare's network. There is no server of my own, no database and no
+        cookies. This sheet shows how it fits together, and why it is built this way.
+      </p>
+    </header>
+
+    <section class="sheet-section" aria-labelledby="overview">
+      <h2 class="section-title" id="overview"><span class="sheet-label" aria-hidden="true">G-02</span>Overview</h2>
+      <div class="section-content">
+        <ol class="flow" aria-label="From a commit to a visitor's screen">
+          <li class="node">
+            <span class="node-label">Source</span>
+            <span class="node-name">GitHub</span>
+            <span class="node-detail">raiesbo/developer-portfolio</span>
+          </li>
+          <li class="edge">push to main</li>
+          <li class="node">
+            <span class="node-label">Build</span>
+            <span class="node-name">Cloudflare Workers Builds</span>
+            <span class="node-detail">npm run build</span>
+          </li>
+          <li class="edge">uploads dist/</li>
+          <li class="node">
+            <span class="node-label">Edge</span>
+            <span class="node-name">Cloudflare network</span>
+            <span class="node-detail">raiesbo.dev</span>
+          </li>
+          <li class="edge">HTML, JS, CSS, fonts, images</li>
+          <li class="node">
+            <span class="node-label">Client</span>
+            <span class="node-name">Your browser</span>
+            <span class="node-detail">React renders the page</span>
+          </li>
+        </ol>
+        <p class="flow-note">
+          Every file comes from raiesbo.dev itself, except one small script from Cloudflare that counts visits. Link-preview bots (LinkedIn, Slack, Bluesky) don't run
+          JavaScript, so they read the title, description and share image straight from the HTML.
+        </p>
+      </div>
+    </section>
+
+    <section class="sheet-section" aria-labelledby="specification">
+      <h2 class="section-title" id="specification"><span class="sheet-label" aria-hidden="true">G-03</span>Specification</h2>
+      <div class="section-content">
+        <dl class="schedule">
+          <dt>Interface</dt>
+          <dd>React 18 and TypeScript</dd>
+          <dt>Build</dt>
+          <dd>Vite 8, type-checked with <code>tsc</code>, on Node 24</dd>
+          <dt>Styles</dt>
+          <dd>Plain CSS with native nesting; custom properties carry the dark and light themes</dd>
+          <dt>Content</dt>
+          <dd>Two JSON files, one for the profile and one for the projects</dd>
+          <dt>Fonts and icons</dt>
+          <dd>Montserrat and Source Sans 3 from Fontsource, icons from Font Awesome, all bundled at build time</dd>
+          <dt>Hosting</dt>
+          <dd>Cloudflare Workers static assets, built from GitHub on every push to <code>main</code></dd>
+          <dt>Source</dt>
+          <dd><a class="inline" href="https://github.com/raiesbo/developer-portfolio" target="_blank"
+              rel="noreferrer">github.com/raiesbo/developer-portfolio</a></dd>
+        </dl>
+      </div>
+    </section>
+
+    <section class="sheet-section" aria-labelledby="numbers">
+      <h2 class="section-title" id="numbers"><span class="sheet-label" aria-hidden="true">G-04</span>By the numbers</h2>
+      <div class="section-content">
+        <dl class="schedule">
+          <dt>First load</dt>
+          <dd>About 148 KB compressed: HTML, JavaScript, CSS and two variable fonts</dd>
+          <dt>JavaScript</dt>
+          <dd>75 KB compressed</dd>
+          <dt>CSS</dt>
+          <dd>4.4 KB compressed</dd>
+          <dt>Third-party requests</dt>
+          <dd>1: the Cloudflare Web Analytics script, not counted in the sizes above</dd>
+          <dt>Cookies</dt>
+          <dd>0 set by the site; the theme choice is kept in your browser's local storage</dd>
+          <dt>Servers I run</dt>
+          <dd>0</dd>
+        </dl>
+        <p class="fine-print">
+          Measured from the production build on 24 December 2026. Compressed means gzip; project images load later,
+          as you scroll.
+        </p>
+      </div>
+    </section>
+
+    <section class="sheet-section" aria-labelledby="decisions">
+      <h2 class="section-title" id="decisions"><span class="sheet-label" aria-hidden="true">G-05</span>Decisions</h2>
+      <div class="section-content">
+        <p>
+          Each decision is written as a short architecture decision record: the situation, what I chose, and
+          what that choice costs. It is the software version of the design rationale an architect keeps for a
+          building.
+        </p>
+
+        <article class="adr">
+          <h3><span class="adr-number">ADR-001</span>A static site, with no server</h3>
+          <p class="adr-status">Accepted · 2021, moved to Vite and TypeScript in 2023</p>
+          <h4>Context</h4>
+          <p>A portfolio changes a few times a month and shows every visitor the same thing. Nothing on it needs
+            to be computed per request.</p>
+          <h4>Decision</h4>
+          <p>Build the site once into static files and keep all the text in two JSON files, so content changes
+            never touch a component.</p>
+          <h4>Consequences</h4>
+          <p>There is nothing to patch, scale or pay for on the server side. Every content change is a deploy,
+            and because React renders in the browser, crawlers that don't run JavaScript see little of the page
+            (see ADR-004).</p>
+        </article>
+
+        <article class="adr">
+          <h3><span class="adr-number">ADR-002</span>Host on Cloudflare, not Google Cloud</h3>
+          <p class="adr-status">Accepted · December 2026</p>
+          <h4>Context</h4>
+          <p>Most of my work runs on Google Cloud, and hosting the portfolio there would show that off. But the
+            site is a folder of static files, and the alternatives would mean a deploy pipeline and
+            infrastructure to maintain for no gain in speed.</p>
+          <h4>Decision</h4>
+          <p>Keep the static site on Cloudflare Workers, which builds it from GitHub with no pipeline to maintain.
+            Use Google Cloud where there is server-side work: Lift Log's sync service runs on Cloud Run.</p>
+          <h4>Consequences</h4>
+          <p>No cloud bill and no infrastructure code for this site; the Google Cloud work is shown in the
+            projects instead. Revisit if the site needs a backend of its own, such as a contact form or live
+            numbers.</p>
+        </article>
+
+        <article class="adr">
+          <h3><span class="adr-number">ADR-003</span>Load nothing from third parties</h3>
+          <p class="adr-status">Accepted · November 2026, amended by ADR-006</p>
+          <h4>Context</h4>
+          <p>Fonts, icons or scripts loaded from someone else's server hand them every visitor's IP address. In
+            January 2022 the Munich Regional Court ruled that doing this with Google Fonts breached the GDPR.</p>
+          <h4>Decision</h4>
+          <p>Bundle the fonts (Fontsource) and icons (Font Awesome) into the build, and add no analytics, embeds
+            or tag managers.</p>
+          <h4>Consequences</h4>
+          <p>Fonts and icons never send a visitor's IP address to another company. Analytics was left out until a
+            cookie-free option was in place (see ADR-006).</p>
+        </article>
+
+        <article class="adr">
+          <h3><span class="adr-number">ADR-004</span>Link previews from hand-written meta tags</h3>
+          <p class="adr-status">Accepted · November 2026</p>
+          <h4>Context</h4>
+          <p>React renders the page in the browser, so the HTML the server sends is nearly empty. Link-preview
+            bots and some crawlers read only that HTML.</p>
+          <h4>Decision</h4>
+          <p>Write the title, description, Open Graph tags, share image and structured data directly into the
+            HTML instead of adding a pre-rendering step. Plain-content pages like this one are written as HTML.</p>
+          <h4>Consequences</h4>
+          <p>Shared links look right with no change to the build. The tags must be kept in step with the profile
+            by hand, and the portfolio's body text still isn't in its HTML. Pre-render once there are case-study
+            pages.</p>
+        </article>
+
+        <article class="adr">
+          <h3><span class="adr-number">ADR-005</span>Plain CSS instead of Sass</h3>
+          <p class="adr-status">Accepted · November 2026, replacing Sass (2021)</p>
+          <h4>Context</h4>
+          <p>The site used Sass for nesting and variables. Current browsers now support both natively.</p>
+          <h4>Decision</h4>
+          <p>Write plain CSS, with native nesting and custom properties.</p>
+          <h4>Consequences</h4>
+          <p>One less build dependency. Because custom properties live in the browser, the theme switches at
+            runtime by toggling one class, which Sass variables could not do.</p>
+        </article>
+
+        <article class="adr">
+          <h3><span class="adr-number">ADR-006</span>Count visits with Cloudflare Web Analytics</h3>
+          <p class="adr-status">Accepted · December 2026, amends ADR-003</p>
+          <h4>Context</h4>
+          <p>Cloudflare's traffic counts include every bot and scanner, so they say little about how many people
+            visit. I wanted one free, cookie-free tool for all my projects.</p>
+          <h4>Decision</h4>
+          <p>Use Cloudflare Web Analytics. Cloudflare already serves the site, so no new company is involved.</p>
+          <h4>Consequences</h4>
+          <p>Pages load one script from a Cloudflare domain, the only exception to ADR-003. It cannot track custom
+            events such as downloads, and ad blockers may hide some visits.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="sheet-section" aria-labelledby="deploying">
+      <h2 class="section-title" id="deploying"><span class="sheet-label" aria-hidden="true">G-06</span>Deploying</h2>
+      <div class="section-content">
+        <ol class="steps">
+          <li>I push a commit to <code>main</code> on GitHub.</li>
+          <li>Cloudflare Workers Builds checks it out, installs dependencies on the Node version pinned in
+            <code>.node-version</code>, and runs <code>npm run build</code>: <code>tsc</code> type-checks, then
+            Vite bundles everything into <code>dist/</code>.</li>
+          <li>Cloudflare publishes <code>dist/</code> across its network and points raiesbo.dev at the new
+            version.</li>
+          <li>The short code in the footer below shows the commit you are looking at; it links to that commit
+            on GitHub.</li>
+        </ol>
+      </div>
+    </section>
+  </main>
+
+  <div id="footer"></div>
+  <script type="module" src="/src/howThisSiteRuns.tsx"></script>
+</body>
+
+</html>

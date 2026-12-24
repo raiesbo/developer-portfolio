@@ -56,15 +56,16 @@ export default function Navbar() {
     // MENU ITEMS //
     ////////////////
 
+    // Absolute ("/#about", not "#about") so the same navbar also works on the other pages.
     type MenuList = Record<string, string>
 
     const menu: MenuList = {
-        Home: "#home",
-        About: "#about",
-        Skills: "#skills",
-        Certs: "#certifications",
-        Projects: "#projects",
-        Contact: "#contact",
+        Home: "/#home",
+        About: "/#about",
+        Skills: "/#skills",
+        Certs: "/#certifications",
+        Projects: "/#projects",
+        Contact: "/#contact",
         Archive: "https://archive.raiesbo.com/"
     }
 
@@ -94,7 +95,7 @@ export default function Navbar() {
         <header className="navbar-main">
             <div className="navbar-container">
                 {/* The logo class (currently display: none) sits on the link, so a hidden logo is also out of the Tab order. */}
-                <a href="#home" className="logo" aria-label="Home">
+                <a href="/#home" className="logo" aria-label="Home">
                     <p>REB</p>
                 </a>
                 <button
@@ -136,7 +137,7 @@ export default function Navbar() {
                 </nav>
             </div>
             {/* The classes sit on the link itself, so a hidden arrow is also out of the Tab order. */}
-            <a href="#home" aria-label="Back to top" className={"arrow" + (backButton ? " arrow-active" : "")}>
+            <a href="#top" aria-label="Back to top" className={"arrow" + (backButton ? " arrow-active" : "")}>
                 <Icon icon={faCircleArrowUp} size="2x" />
             </a>
         </header>

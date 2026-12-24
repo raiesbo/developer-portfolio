@@ -13,7 +13,7 @@ export default function ProjectList({ projects }: Props) {
         <div className="projects-main" id="projects">
             <div className="projects-container">
                 <div className="section section-1">
-                    <SectionTitle sheet="A-04">Featured projects</SectionTitle>
+                    <SectionTitle sheet="A-04">Projects</SectionTitle>
                     <div className="section-content">
                         {projects.map((project, id) => (
                             <ProjectItem project={project} key={id} />
@@ -23,7 +23,7 @@ export default function ProjectList({ projects }: Props) {
                 <div className="section section-2">
                     <SectionTitle sheet="A-05">More projects</SectionTitle>
                     <div className="section-content">
-                        <p>After the featured projects, if you are more curious and want to see my complete list of projects, please visit:
+                        <p>If you are curious and want to see my complete list of projects, please visit:
                             <span className="archive-link">
                                 <Icon icon={faArrowRight} className="arrow-right" /><a href="https://archive.raiesbo.com/" className="link">ARCHIVE</a><Icon icon={faArrowLeft} className="arrow-left" />
                             </span>

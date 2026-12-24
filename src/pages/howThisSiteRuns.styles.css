@@ -1,0 +1,230 @@
+/* "How this site runs" (how-this-site-runs/index.html): the same two-column sheet layout as the
+   portfolio's sections, plus a flow diagram, a spec table and decision records. */
+.sheet-page {
+    width: 100%;
+    /* 900px of content plus the side padding, to line up with the portfolio. */
+    max-width: 940px;
+    margin: 0 auto;
+    padding: calc(60px + 80px) 20px 0;
+
+    .text-highlight {
+        color: var(--text-color-alt);
+        font-weight: 500;
+    }
+
+    code {
+        font-family: var(--text-font-mono);
+        font-size: 0.9em;
+        color: var(--text-color-alt);
+    }
+
+    a.inline {
+        color: var(--text-color-special);
+        text-decoration: underline;
+        text-underline-offset: 3px;
+    }
+}
+
+.sheet-intro {
+    margin-bottom: 100px;
+
+    h1 {
+        font-family: var(--text-font-alt);
+        font-size: clamp(2.2rem, 6vw, 3.5rem);
+        line-height: 1.1;
+        color: var(--text-color-alt);
+        margin-bottom: 24px;
+    }
+
+    .lead {
+        max-width: 42rem;
+        font-size: 1.2rem;
+        font-weight: 300;
+    }
+}
+
+.sheet-section {
+    display: flex;
+    flex-direction: row;
+    margin-bottom: 100px;
+
+    .section-title {
+        text-align: end;
+        width: 16rem;
+        margin: 0 60px 0 0;
+        font-size: 1rem;
+        color: var(--text-color-special);
+        letter-spacing: 2px;
+        text-transform: uppercase;
+    }
+
+    .section-content {
+        width: 100%;
+        font-weight: 300;
+
+        > p {
+            margin-bottom: 20px;
+        }
+    }
+}
+
+/* Flow diagram: four boxes joined by labelled arrows, top to bottom. */
+.flow {
+    list-style: none;
+    max-width: 32rem;
+    margin-bottom: 20px;
+
+    .node {
+        display: grid;
+        grid-template-columns: 4.5rem 1fr;
+        column-gap: 12px;
+        align-items: baseline;
+        border: 1px solid var(--text-color-special);
+        background-color: var(--bg-color-main);
+        padding: 10px 14px;
+        font-size: 0.95rem;
+        font-weight: 400;
+
+        .node-label {
+            grid-row: span 2;
+            font-family: var(--text-font-mono);
+            font-size: 0.7rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            color: var(--text-color-special);
+        }
+
+        .node-name {
+            color: var(--text-color-alt);
+            font-weight: 500;
+        }
+
+        .node-detail {
+            grid-column: 2;
+            font-family: var(--text-font-mono);
+            font-size: 0.75rem;
+            overflow-wrap: anywhere;
+        }
+    }
+
+    /* The arrow between two boxes: a vertical line with a head, and its label beside it. */
+    .edge {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 0 0 0 calc(14px + 2.25rem - 4px);
+        font-family: var(--text-font-mono);
+        font-size: 0.75rem;
+
+        &::before {
+            content: "";
+            flex-shrink: 0;
+            width: 9px;
+            height: 36px;
+            background:
+                linear-gradient(var(--text-color-special), var(--text-color-special)) center top / 1px calc(100% - 7px) no-repeat,
+                conic-gradient(from 135deg at 50% 100%, var(--text-color-special) 0 90deg, transparent 0) center bottom / 9px 9px no-repeat;
+        }
+    }
+}
+
+/* Specification and numbers: a two-column ruled table, like a drawing's schedule. */
+.schedule {
+    display: grid;
+    grid-template-columns: minmax(8rem, auto) 1fr;
+    border-top: 1px solid var(--border-color);
+    margin-bottom: 20px;
+
+    dt,
+    dd {
+        padding: 10px 0;
+        border-bottom: 1px solid var(--border-color);
+    }
+
+    dt {
+        font-family: var(--text-font-mono);
+        font-size: 0.75rem;
+        letter-spacing: 1px;
+        text-transform: uppercase;
+        color: var(--text-color-special);
+        padding-right: 20px;
+        padding-top: 13px;
+    }
+
+    dd {
+        color: var(--text-color-alt);
+        font-weight: 400;
+    }
+}
+
+.fine-print {
+    font-size: 0.85rem;
+}
+
+/* Architecture decision records (Nygard format: context, decision, consequences). */
+.adr {
+    border-left: 1px solid var(--text-color-special);
+    padding: 2px 0 2px 20px;
+    margin-bottom: 40px;
+
+    h3 {
+        font-family: var(--text-font-alt);
+        font-size: 1.1rem;
+        color: var(--text-color-alt);
+        margin-bottom: 4px;
+
+        .adr-number {
+            display: block;
+            font-family: var(--text-font-mono);
+            font-size: 0.75rem;
+            font-weight: 400;
+            letter-spacing: 1px;
+            color: var(--text-color-special);
+        }
+    }
+
+    .adr-status {
+        font-family: var(--text-font-mono);
+        font-size: 0.75rem;
+        margin-bottom: 12px;
+    }
+
+    h4 {
+        font-family: var(--text-font-mono);
+        font-size: 0.7rem;
+        font-weight: 400;
+        letter-spacing: 1px;
+        text-transform: uppercase;
+        color: var(--text-color-special);
+        margin-top: 12px;
+    }
+
+    p {
+        margin-top: 2px;
+    }
+}
+
+.steps {
+    padding-left: 1.4rem;
+
+    li {
+        margin-bottom: 10px;
+        padding-left: 4px;
+    }
+
+    li::marker {
+        font-family: var(--text-font-mono);
+        color: var(--text-color-special);
+    }
+}
+
+@media only screen and (max-width: 850px) {
+    .sheet-section {
+        flex-direction: column;
+
+        .section-title {
+            text-align: start;
+            margin: 0 0 30px 0;
+        }
+    }
+}
