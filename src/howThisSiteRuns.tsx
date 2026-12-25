@@ -1,5 +1,5 @@
-// Entry for how-this-site-runs/index.html. The page's text is plain HTML, readable without
-// JavaScript (see ADR-004 on that page); React only adds the shared navbar and footer.
+// Entry for how-this-site-runs/index.html and 404.html. Their text is plain HTML, readable without
+// JavaScript (see ADR-004 on the first page); React only adds the shared navbar and footer.
 import '@fontsource-variable/montserrat';
 import '@fontsource-variable/source-sans-3';
 import React from 'react';

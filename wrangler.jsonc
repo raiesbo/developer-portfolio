@@ -1,0 +1,14 @@
+// How Cloudflare serves the site. Workers Builds runs `npx wrangler deploy` on every push to main;
+// without this file, Wrangler guesses a setup that answers every unknown URL with the home page.
+{
+  "name": "developer-portfolio",
+  "compatibility_date": "2026-12-17",
+  "assets": {
+    "directory": "./dist",
+    // Unknown URLs get 404.html with a real 404 status.
+    "not_found_handling": "404-page"
+  },
+  "observability": {
+    "enabled": true
+  }
+}

@@ -24,11 +24,12 @@ export default defineConfig({
     __BUILD_DATE__: JSON.stringify(commitDate),
   },
   build: {
-    // One HTML entry per page: the portfolio, and the plain-HTML "How this site runs" sheet.
+    // One HTML entry per page: the portfolio, the plain-HTML "How this site runs" sheet, and the 404 page.
     rolldownOptions: {
       input: {
         main: fileURLToPath(new URL('./index.html', import.meta.url)),
         howThisSiteRuns: fileURLToPath(new URL('./how-this-site-runs/index.html', import.meta.url)),
+        notFound: fileURLToPath(new URL('./404.html', import.meta.url)),
       },
     },
   },

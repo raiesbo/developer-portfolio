@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <link rel="icon" href="/favicon.ico" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Page not found · Raimon Espasa</title>
+  <meta name="robots" content="noindex" />
+  <meta name="theme-color" content="#10161e" media="(prefers-color-scheme: dark)" />
+  <meta name="theme-color" content="#f4f1e8" media="(prefers-color-scheme: light)" />
+
+  <script>
+    // Apply the saved theme before the first paint (same as index.html).
+    try {
+      if (localStorage.getItem("darkMode") === "false") document.documentElement.classList.add("light-mode");
+    } catch (e) { }
+  </script>
+</head>
+
+<body>
+  <div id="navbar"></div>
+
+  <main class="sheet-page">
+    <header class="sheet-intro">
+      <span class="sheet-label">404 · Not found</span>
+      <h1>This page isn't on the plans</h1>
+      <p class="lead">
+        The address may be mistyped, or the page may have moved. Go back to the
+        <a class="inline" href="/">home page</a> or see <a class="inline" href="/#projects">my projects</a>.
+      </p>
+    </header>
+  </main>
+
+  <div id="footer"></div>
+  <script type="module" src="/src/howThisSiteRuns.tsx"></script>
+</body>
+
+</html>
